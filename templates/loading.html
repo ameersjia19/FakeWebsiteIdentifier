@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Security Engine</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#0b1120;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:500px;
+    background:#111827;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 0 25px rgba(0,255,255,.2);
+}
+
+h1{
+    text-align:center;
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.status{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.progress-box{
+    width:100%;
+    height:18px;
+    background:#1f2937;
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#00d4ff,#00ff95);
+    transition:.3s;
+}
+
+#percent{
+    text-align:right;
+    margin-bottom:20px;
+}
+
+ul{
+    list-style:none;
+}
+
+li{
+    padding:8px 0;
+    font-size:17px;
+}
+
+.log{
+    background:black;
+    color:#00ff66;
+    margin-top:20px;
+    padding:10px;
+    height:120px;
+    overflow:hidden;
+    font-family:monospace;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛡 AI SECURITY ENGINE</h1>
+
+<div class="status" id="current">
+Initializing...
+</div>
+
+<div class="progress-box">
+<div class="progress" id="bar"></div>
+</div>
+
+<div id="percent">0%</div>
+
+<ul>
+<li id="s1">⏳ Domain Verification</li>
+<li id="s2">⏳ SSL Certificate</li>
+<li id="s3">⏳ Website Reputation</li>
+<li id="s4">⏳ HTML Analysis</li>
+<li id="s5">⏳ JavaScript Scan</li>
+<li id="s6">⏳ Trust Score</li>
+</ul>
+
+<div class="log" id="log"></div>
+
+</div>
+
+<script>
+
+let progress=0;
+
+const bar=document.getElementById("bar");
+const percent=document.getElementById("percent");
+const current=document.getElementById("current");
+const log=document.getElementById("log");
+
+const logs=[
+"Connecting to analysis engine...",
+"Checking website domain...",
+"Verifying SSL certificate...",
+"Scanning HTML source...",
+"Inspecting JavaScript...",
+"Computing trust score...",
+"Generating report..."
+];
+
+const tasks=[
+document.getElementById("s1"),
+document.getElementById("s2"),
+document.getElementById("s3"),
+document.getElementById("s4"),
+document.getElementById("s5"),
+document.getElementById("s6")
+];
+
+let logIndex=0;
+
+let timer=setInterval(()=>{
+
+progress++;
+
+bar.style.width=progress+"%";
+percent.innerHTML=progress+"%";
+
+if(progress==15){
+tasks[0].innerHTML="✅ Domain Verification";
+current.innerHTML="Domain Verified";
+}
+
+if(progress==30){
+tasks[1].innerHTML="✅ SSL Certificate";
+current.innerHTML="SSL Certificate Verified";
+}
+
+if(progress==50){
+tasks[2].innerHTML="✅ Website Reputation";
+current.innerHTML="Checking Reputation";
+}
+
+if(progress==65){
+tasks[3].innerHTML="✅ HTML Analysis";
+current.innerHTML="Analyzing HTML";
+}
+
+if(progress==85){
+tasks[4].innerHTML="✅ JavaScript Scan";
+current.innerHTML="Scanning Scripts";
+}
+
+if(progress==100){
+
+tasks[5].innerHTML="✅ Trust Score";
+
+current.innerHTML="Analysis Complete";
+
+clearInterval(timer);
+
+// Redirect to result page
+setTimeout(()=>{
+window.location.href="/result";
+},1500);
+
+}
+
+},60);
+
+setInterval(()=>{
+
+if(logIndex<logs.length){
+
+log.innerHTML+="> "+logs[logIndex]+"<br>";
+
+log.scrollTop=log.scrollHeight;
+
+logIndex++;
+
+}
+
+},900);
+
+</script>
+
+</body>
+</html>

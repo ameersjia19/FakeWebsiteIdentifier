@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Website Identifier</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="icon"
+          type="image/png"
+          href="{{ url_for('static', filename='image/shield.png') }}">
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="{{ url_for('static', filename='video/background.mp4') }}" type="video/mp4">
+</video>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='image/shield.png') }}" alt="Shield">
+        </div>
+
+        <h1>Fake Website Identifier</h1>
+
+        <p class="subtitle">
+            Detect fake and suspicious websites instantly.
+        </p>
+
+        <form id="analyzeForm" method="POST">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter Website URL"
+                required>
+
+            <button type="submit">
+                <i class="fas fa-search"></i>
+                Analyze Website
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2 class="{{ result.color }}">
+                {{ result.status }}
+            </h2>
+
+            <!-- Trust Score -->
+
+            <div class="trust-score-container">
+
+                <div class="circular-progress">
+
+                    <svg width="180"
+                         height="180"
+                         viewBox="0 0 180 180">
+
+                        <circle
+                            class="bg"
+                            cx="90"
+                            cy="90"
+                            r="70">
+                        </circle>
+
+                        <circle
+                            class="progress"
+                            cx="90"
+                            cy="90"
+                            r="70">
+                        </circle>
+
+                    </svg>
+
+                    <div class="score-text">
+                        <span
+    id="scoreValue"
+    data-score="{{ result.trust_score }}">
+    0
+</span>
+                        <small>/100</small>
+                    </div>
+
+                </div>
+
+                <h3>Trust Score</h3>
+
+            </div>
+
+            <!-- Security Checks -->
+
+            <div class="details">
+
+                {% for item in result.checks %}
+
+                <div class="item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>{{ item }}</span>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <hr>
+
+            <h3>Recommendation</h3>
+
+            <p class="{{ result.color }}" style="font-size:18px;">
+                {{ result.recommendation }}
+            </p>
+
+            {% if result.ai_explanation %}
+
+            <div class="ai-box">
+
+                <h3>🤖 AI Security Analysis</h3>
+
+                <ul>
+
+                    {% for item in result.ai_explanation %}
+
+                    <li>{{ item }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+{% if result %}
+
+{% endif %}
+
+</body>
+</html>
